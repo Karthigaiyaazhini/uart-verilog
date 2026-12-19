@@ -13,3 +13,15 @@ A clean, synthesizable 8N1 UART Transmitter (`uart_tx`) and Receiver (`uart_rx`)
     iverilog -o loopback.vvp rtl/uart_tx.v rtl/uart_rx.v tb/tb_uart_loopback.v
     vvp loopback.vvp
     gtkwave uart_loopback.vcd &
+
+## Simulation Waveforms
+
+### UART TX (`uart_tx.vcd`)
+8N1 serial transmission verifying `shift_reg`, `bit_idx`, FSM state transitions, and `tx_out`.
+
+![UART TX GTKWave Waveform](docs/uart_tx_waveform.png)
+
+### UART Loopback (`uart_loopback.vcd`)
+End-to-end TX-to-RX serial loopback verification with received bytes (`A5`, `3C`, `00`) and `rx_valid` pulses.
+
+![UART Loopback GTKWave Waveform](docs/uart_loopback_waveform.png)
